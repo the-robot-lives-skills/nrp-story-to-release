@@ -20,7 +20,7 @@ Under `{inputs.repo_path}/project-management/story-pipeline/{inputs.story_ref}/`
 - **`release-record.md`** — verdict summary, merge PR + sha, rollout strategy,
   post-release validation with rollback trigger, and the nrp-release-promote handoff.
 
-Plus the actual change: a feature branch PR squash-merged into `develop` with CI green.
+Plus the actual change: a feature branch PR squash-merged into the base integration branch with CI green.
 
 ## What a run needs (inputs)
 
@@ -43,8 +43,8 @@ Plus the actual change: a feature branch PR squash-merged into `develop` with CI
 
 1. **Waivers are user-gated** (s4 for gate rows, s10 for matrix cells): a FAIL ships
    only under explicit user consent, recorded with who/when/why.
-2. **Merges are gated in layers**: the feature PR → `develop` merge is user-gated here
-   (s8); the `develop→main` release hop is user-gated in **nrp-release-promote** and
+2. **Merges are gated in layers**: the feature PR → base-branch merge is user-gated here
+   (s8); the base→default release hop is user-gated in the release-promotion flow and
    deliberately out of scope for this plan.
 
 ## Related

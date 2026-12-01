@@ -1,13 +1,13 @@
 ---
 name: nrp-story-to-release
-description: Executable run plan carrying one user story from intake to release — R1-R7 readiness gate, frozen precedence-ranked constraint checklist, persona-conscious build merged to develop, persona-by-criterion verification matrix to zero FAIL, then per-audience release notes, rollout strategy, and a handoff record for the develop-to-main hop. Use when shipping/implementing/verifying a user story end-to-end.
+description: Executable run plan carrying one user story from intake to release — R1-R7 readiness gate, frozen precedence-ranked constraint checklist, persona-conscious build merged to the base branch, persona-by-criterion verification matrix to zero FAIL, then per-audience release notes, rollout strategy, and a handoff record for the base-to-default-branch hop. Use when shipping/implementing/verifying a user story end-to-end.
 ---
 
 # nrp-story-to-release
 
 Carries ONE user story from backlog to released, persona-verified software, gate by
 gate, with quoted evidence at every hop. The manifest (`plan.yaml`,
-`noizu.run-plan/v1`) is normative — this file orients; the runner executes from the
+`nrp.run-plan/v1`) is normative — this file orients; the runner executes from the
 manifest.
 
 ## The pipeline (30 seconds)
@@ -22,15 +22,15 @@ manifest.
 3. **m3 — Plan.** Criteria → screens → components → APIs, reuse-first, tasks citing
    constraint IDs.
 4. **m4 — Persona-conscious build.** Feature branch, checkpoint per criterion, PR
-   squash-merged to develop with CI green (**merge is user-gated**, s8).
+   squash-merged to the base branch with CI green (**merge is user-gated**, s8).
 5. **m5 — Verification matrix (hard gate).** One row per (persona × criterion); every
    row PASS or WAIVED-with-consent; waivers are user-gated (s10). No vibes — every
    verdict carries quoted evidence.
 6. **m6 — Release.** Per-audience notes, changelog, rollout strategy, post-release
    checklist, release record.
 
-The **develop→main hop is NOT executed here** — the run ends with a handoff record
-naming **nrp-release-promote**, which owns that user-gated merge, the CI image/chart
+The **base→default release hop is NOT executed here** — the run ends with a handoff record
+naming the release-promotion plan, which owns that user-gated merge, the CI image/chart
 lane, and ArgoCD verification.
 
 > For the six-phase method in depth, see **story-to-release** (`SKILL.md`).
@@ -43,7 +43,7 @@ lane, and ArgoCD verification.
 | m1 | Readiness gate R1–R7 | grooming.md: per-gate rows + READY verdict, waivers consented |
 | m2 | Constraints frozen | constraints.md: rank-tagged bullets, Frozen: line |
 | m3 | Plan honors constraints | plan.md: mapping table, every task cites C-IDs |
-| m4 | Merged to develop | merged feature PR + CI green on origin/develop |
+| m4 | Merged to base branch | merged feature PR + CI green |
 | m5 | Matrix zero FAIL (HARD GATE) | conformance.md: no FAIL rows, waivers quoted |
 | m6 | Notes + record | ≥3 audience sections; ≥4 record sections; handoff named |
 
@@ -56,5 +56,5 @@ lane, and ArgoCD verification.
 - Style guides are constraints, not suggestions: deviations are logged against the
   frozen checklist, never silently absorbed; a wrong guide gets filed upstream, not
   forked locally.
-- Feature PRs squash-merge into `develop`; `develop→main` is a separate, always
-  human-gated hop owned by **nrp-release-promote**.
+- Feature PRs squash-merge into the base branch; the release hop is a separate, always
+  human-gated hop owned by the release-promotion flow.

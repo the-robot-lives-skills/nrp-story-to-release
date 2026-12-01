@@ -1,6 +1,6 @@
 # nrp-story-to-release
 
-Executable run plan carrying one user story from intake to release — R1-R7 readiness gate, frozen precedence-ranked constraint checklist, persona-conscious build merged to develop, persona-by-criterion verification matrix to zero FAIL, then per-audience release notes, rollout strategy, and a handoff record for the develop-to-main hop.
+Executable run plan carrying one user story from intake to release — R1-R7 readiness gate, frozen precedence-ranked constraint checklist, persona-conscious build merged to the base branch, persona-by-criterion verification matrix to zero FAIL, then per-audience release notes, rollout strategy, and a handoff record for the base-to-default-branch hop.
 
 ## Install
 

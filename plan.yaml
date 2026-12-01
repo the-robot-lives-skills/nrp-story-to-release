@@ -1,15 +1,15 @@
-schema: noizu.run-plan/v1
+schema: nrp.run-plan/v1
 name: nrp-story-to-release
 title: Story to Release (one user story, intake through release)
 description: >-
   Carries one user story from backlog intake to a released, persona-verified change:
   grooms the story through the formal R1-R7 readiness gate, binds style-guide and
   persona constraints into a frozen precedence-ranked checklist, plans and implements
-  the change on a feature branch honoring the checklist, merges to develop with CI
+  the change on a feature branch honoring the checklist, merges to the base branch with CI
   green, walks the full persona-by-criterion verification matrix to a zero-FAIL
   conformance report, and lands per-audience release notes, a rollout strategy, and a
-  release record. The develop-to-main release hop itself is NOT executed here — the
-  run hands off to nrp-release-promote, which owns that user-gated merge.
+  release record. The release hop itself is NOT executed here — the
+  run hands off to the release-promotion plan, which owns that user-gated merge.
 version: 0.1.0
 changelog:
   - version: 0.1.0
